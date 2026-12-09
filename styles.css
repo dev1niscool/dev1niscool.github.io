@@ -177,6 +177,57 @@ html[data-theme="dark"] .project-card.project-favorite { box-shadow: 0 0 0 2px r
 html[data-theme="dark"] .project-card:hover { box-shadow: 0 30px 90px rgba(0,0,0,.34), inset 0 1px 0 var(--glass-highlight); }
 html[data-theme="dark"] .project-card.project-favorite:hover { box-shadow: 0 0 0 2px rgba(255,218,75,.27), 0 0 46px rgba(255,199,36,.23), 0 30px 90px rgba(0,0,0,.34), inset 0 1px 0 var(--glass-highlight); }
 
+.preview-stillframe { background: linear-gradient(145deg, #ded1b2, #beb19f 55%, #948875); }
+.stillframe-panel {
+  width: 82%;
+  max-width: 306px;
+  padding: 16px;
+  border: 1px solid #554f46;
+  border-radius: 18px;
+  background: #191a19;
+  color: #f2edde;
+  box-shadow: 0 16px 32px #45352144;
+}
+.stillframe-toolbar, .stillframe-zoom { display: flex; align-items: center; justify-content: space-between; }
+.stillframe-toolbar strong { font: 24px/1.1 Georgia, serif; }
+.stillframe-toolbar span { border-radius: 12px; padding: 4px 10px; background: #f4ba57; color: #25201a; font-size: 10px; font-weight: 700; }
+.stillframe-photo {
+  height: 119px;
+  margin: 12px 0;
+  border-radius: 14px;
+  background: #354e52 url("https://raw.githubusercontent.com/dev1niscool/Stillframe/7a7fbcfa9432b3c40e1fbaeaa75d31bf7792162a/App/Assets.xcassets/Darkroom.imageset/darkroom.jpg") center 44% / cover;
+}
+.stillframe-placement { display: flex; padding: 3px; border-radius: 7px; background: #282925; text-align: center; font-size: 9px; }
+.stillframe-placement > * { flex: 1; padding: 4px; }
+.stillframe-placement b { background: #494942; border-radius: 5px; }
+.stillframe-zoom { gap: 10px; margin-top: 10px; font-size: 9px; color: #ddd7cb; }
+.stillframe-zoom i { position: relative; flex: 1; height: 3px; border-radius: 3px; background: #575853; }
+.stillframe-zoom i::before { content: ""; position: absolute; left: 0; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: #f4ba57; }
+
+.preview-sourcetrace { background: linear-gradient(135deg, #e3e3fb, #bfcee8 52%, #a6cdd2); }
+.sourcetrace-panel {
+  width: 84%;
+  max-width: 370px;
+  padding: 14px;
+  border: 1px solid #fffc;
+  border-radius: 15px;
+  background: #f5f7fc;
+  color: #1d2948;
+  box-shadow: 0 16px 34px #40547838;
+}
+.sourcetrace-brand { display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; }
+.sourcetrace-brand i { width: 14px; height: 14px; border-radius: 4px; background: radial-gradient(circle at 45% 45%, transparent 22%, #8ebded 25% 32%, transparent 36%), #203c6c; }
+.sourcetrace-banner { position: relative; isolation: isolate; overflow: hidden; margin: 10px 0; padding: 23px 12px; border-radius: 9px; background: linear-gradient(125deg, #e7e6fa, #bdcbea 62%, #9bc8d2); }
+.sourcetrace-banner strong { font-size: 21px; letter-spacing: -.05em; }
+.sourcetrace-banner::before, .sourcetrace-banner::after { content: ""; position: absolute; z-index: -1; top: 5%; right: 8%; width: 14%; height: 90%; border-radius: 50%; transform: rotate(12deg); box-shadow: inset 2px 1px 3px #fffd, inset -3px -1px 5px #7599b88a, 2px 2px 4px #718dad55; }
+.sourcetrace-banner::after { right: 4%; transform: rotate(-8deg); opacity: .65; }
+.sourcetrace-form { padding: 10px; border: 1px solid #d7dfec; border-radius: 9px; background: white; font-size: 9px; }
+.sourcetrace-types { display: flex; align-items: center; gap: 14px; margin: 6px 0 8px; padding: 3px; border-radius: 5px; background: #f2f4f9; }
+.sourcetrace-types strong { padding: 4px 8px; border-radius: 3px; background: white; color: #424eb1; box-shadow: 0 1px 4px #31406b24; }
+.sourcetrace-query { display: flex; gap: 4px; }
+.sourcetrace-query span { flex: 1; padding: 6px; border: 1px solid #d7dfec; border-radius: 5px; color: #647084; }
+.sourcetrace-query b { padding: 6px 9px; border-radius: 5px; background: #494ab8; color: white; }
+
 .preview-harvard {
   background: radial-gradient(ellipse at 80% 20%, #ccbca8, transparent 65%), linear-gradient(135deg, #eadfcb, #ac9386);
 }
@@ -471,6 +522,7 @@ footer > a:last-child { font-weight: 700; color: var(--muted); }
   .project-grid { grid-template-columns: 1fr; }
   .project-wide { grid-column: auto; display: block; padding: 12px 12px 24px; }
   .project-preview, .preview-instagram { min-height: 275px; }
+  .stillframe-panel, .sourcetrace-panel { width: 88%; }
   .project-wide .project-info { padding: 24px 11px 4px; }
   .project-copy h3 { font-size: 21px; }
   .pupil-panel { width: 88%; padding: 17px; }
