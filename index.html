@@ -45,8 +45,8 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261212" />
-    <script src="./script.js?v=20261212" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261212b" />
+    <script src="./script.js?v=20261212b" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#work">Skip to projects</a>
@@ -105,8 +105,9 @@
         </a>
       </div>
       <search id="project-search" aria-label="Projects" hidden>
-        <label class="sr-only" for="project-search-input">Search projects by name</label>
-        <input id="project-search-input" type="search" placeholder="Search projects by name" autocomplete="off" aria-controls="project-grid" />
+        <label class="sr-only" for="project-search-input">Search by project name or description</label>
+        <input id="project-search-input" type="search" placeholder="Search by name or description" autocomplete="off" aria-controls="project-grid" />
+        <button class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </search>
     </header>
 

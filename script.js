@@ -3,6 +3,13 @@ const favoriteToggle = document.querySelector('.favorites-toggle');
 const searchToggle = document.querySelector('.search-toggle');
 const searchPanel = document.querySelector('#project-search');
 const searchInput = document.querySelector('#project-search-input');
+const clearSearch = document.querySelector('.search-clear');
+const projectGrid = document.querySelector('#project-grid');
+const projects = Array.from(projectGrid.querySelectorAll('.project-card'), card => ({
+  card,
+  name: card.querySelector('h3').textContent.toLowerCase(),
+  description: card.querySelector('.project-copy > p').textContent.toLowerCase(),
+}));
 const themeToggle = document.querySelector('.theme-toggle');
 const filterStatus = document.querySelector('#project-filter-status');
 const themeColor = document.querySelector('meta[name="theme-color"]');
@@ -38,14 +45,27 @@ themeToggle?.addEventListener('click', () => {
 const filterProjects = () => {
   const query = searchInput.value.trim().toLowerCase();
   const favoritesOnly = favoriteToggle.getAttribute('aria-pressed') === 'true';
-  let matchCount = 0;
+  const nameMatches = [];
+  const descriptionMatches = [];
+  const hiddenCards = [];
 
-  cards.forEach((card) => {
-    const name = card.querySelector('h3').textContent.toLowerCase();
-    card.hidden = !name.includes(query) || (favoritesOnly && !card.classList.contains('project-favorite'));
-    if (!card.hidden) matchCount++;
+  projects.forEach(({ card, name, description }) => {
+    const matchesName = name.includes(query);
+    card.hidden = (favoritesOnly && !card.classList.contains('project-favorite'))
+      || (!matchesName && !description.includes(query));
+    if (card.hidden) hiddenCards.push(card);
+    else if (matchesName) nameMatches.push(card);
+    else descriptionMatches.push(card);
   });
 
+  // Keep keyboard navigation and screen-reader order in sync with the ranked grid.
+  const orderedCards = [...nameMatches, ...descriptionMatches, ...hiddenCards];
+  orderedCards.forEach((card, index) => {
+    const current = projectGrid.children[index];
+    if (card !== current) projectGrid.insertBefore(card, current);
+  });
+  clearSearch.hidden = searchInput.value.length === 0;
+  const matchCount = nameMatches.length + descriptionMatches.length;
   const group = favoritesOnly ? 'favorite project' : 'project';
   const countLabel = `${matchCount} ${group}${matchCount === 1 ? '' : 's'}`;
   filterStatus.classList.toggle('sr-only', matchCount > 0);
@@ -77,6 +97,13 @@ searchToggle.addEventListener('click', () => {
 
 searchInput.addEventListener('input', () => {
   filterProjects();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+});
+
+clearSearch.addEventListener('click', () => {
+  searchInput.value = '';
+  filterProjects();
+  searchInput.focus();
   window.scrollTo({ top: 0, behavior: 'instant' });
 });
 

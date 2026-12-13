@@ -138,8 +138,12 @@ html[data-theme="dark"] .noise { opacity: .18; background-image: radial-gradient
 .search-icon::after { content: ""; position: absolute; right: 0; bottom: 2px; width: 7px; height: 2px; background: currentColor; border-radius: 2px; transform: rotate(45deg); }
 .search-toggle[aria-expanded="true"] { background: var(--control-hover); border-color: var(--violet); }
 .site-header:has(#project-search:not([hidden])) { height: auto; row-gap: 8px; }
-#project-search { grid-column: 1 / -1; }
-#project-search-input { width: 100%; height: 42px; padding: 0 12px; font: inherit; font-size: 16px; color: var(--ink); background: var(--control); border: 1px solid var(--line); border-radius: 12px; }
+#project-search { position: relative; grid-column: 1 / -1; }
+#project-search-input { width: 100%; height: 42px; padding: 0 44px 0 12px; font: inherit; font-size: 16px; color: var(--ink); background: var(--control); border: 1px solid var(--line); border-radius: 12px; }
+#project-search-input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.search-clear { position: absolute; right: 3px; top: 3px; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: 22px/1 system-ui, sans-serif; cursor: pointer; }
+.search-clear:hover, .search-clear:focus-visible { background: var(--control-hover); color: var(--ink); }
+.search-clear:focus-visible { outline: 2px solid var(--violet); }
 #project-search-input::placeholder { color: var(--muted); }
 #project-search-input:focus { outline: 2px solid var(--violet); outline-offset: -1px; }
 .site-header:has(#project-search:not([hidden])) + main { padding-top: 50px; }
