@@ -45,8 +45,8 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261209" />
-    <script src="./script.js?v=20261104" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261212" />
+    <script src="./script.js?v=20261212" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#work">Skip to projects</a>
@@ -65,6 +65,16 @@
       </a>
 
       <div class="header-actions">
+        <button
+          class="header-control search-toggle"
+          type="button"
+          aria-label="Search projects"
+          aria-expanded="false"
+          aria-controls="project-search"
+        >
+          <span class="control-icon search-icon" aria-hidden="true"></span>
+          <span class="control-label">Search</span>
+        </button>
         <button
           class="header-control favorites-toggle"
           type="button"
@@ -94,6 +104,10 @@
           <span>GitHub</span>
         </a>
       </div>
+      <search id="project-search" aria-label="Projects" hidden>
+        <label class="sr-only" for="project-search-input">Search projects by name</label>
+        <input id="project-search-input" type="search" placeholder="Search projects by name" autocomplete="off" aria-controls="project-grid" />
+      </search>
     </header>
 
     <main id="top">

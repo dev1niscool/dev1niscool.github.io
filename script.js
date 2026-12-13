@@ -1,5 +1,8 @@
 const cards = document.querySelectorAll('.reveal-card');
 const favoriteToggle = document.querySelector('.favorites-toggle');
+const searchToggle = document.querySelector('.search-toggle');
+const searchPanel = document.querySelector('#project-search');
+const searchInput = document.querySelector('#project-search-input');
 const themeToggle = document.querySelector('.theme-toggle');
 const filterStatus = document.querySelector('#project-filter-status');
 const themeColor = document.querySelector('meta[name="theme-color"]');
@@ -32,6 +35,58 @@ themeToggle?.addEventListener('click', () => {
   setTheme(nextTheme, true);
 });
 
+const filterProjects = () => {
+  const query = searchInput.value.trim().toLowerCase();
+  const favoritesOnly = favoriteToggle.getAttribute('aria-pressed') === 'true';
+  let matchCount = 0;
+
+  cards.forEach((card) => {
+    const name = card.querySelector('h3').textContent.toLowerCase();
+    card.hidden = !name.includes(query) || (favoritesOnly && !card.classList.contains('project-favorite'));
+    if (!card.hidden) matchCount++;
+  });
+
+  const group = favoritesOnly ? 'favorite project' : 'project';
+  const countLabel = `${matchCount} ${group}${matchCount === 1 ? '' : 's'}`;
+  filterStatus.classList.toggle('sr-only', matchCount > 0);
+  if (query) {
+    filterStatus.textContent = matchCount ? `Showing ${countLabel}.` : `No ${group}s match your search.`;
+  } else {
+    filterStatus.textContent = favoritesOnly ? `Showing ${countLabel}.` : `Showing all ${countLabel}.`;
+  }
+};
+
+const closeSearch = () => {
+  searchPanel.hidden = true;
+  searchToggle.setAttribute('aria-expanded', 'false');
+  searchInput.value = '';
+  filterProjects();
+  searchToggle.focus();
+};
+
+searchToggle.addEventListener('click', () => {
+  if (!searchPanel.hidden) {
+    closeSearch();
+    return;
+  }
+  searchPanel.hidden = false;
+  searchToggle.setAttribute('aria-expanded', 'true');
+  searchInput.focus();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+});
+
+searchInput.addEventListener('input', () => {
+  filterProjects();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !event.isComposing && !searchPanel.hidden) {
+    event.preventDefault();
+    closeSearch();
+  }
+});
+
 favoriteToggle?.addEventListener('click', () => {
   const favoritesOnly = favoriteToggle.getAttribute('aria-pressed') !== 'true';
   favoriteToggle.setAttribute('aria-pressed', String(favoritesOnly));
@@ -40,16 +95,7 @@ favoriteToggle?.addEventListener('click', () => {
   const label = favoriteToggle.querySelector('.control-label');
   if (label) label.textContent = favoritesOnly ? 'All projects' : 'Favorites';
 
-  cards.forEach((card) => {
-    card.hidden = favoritesOnly && !card.classList.contains('project-favorite');
-  });
-
-  if (filterStatus) {
-    const favoriteCount = document.querySelectorAll('.project-card.project-favorite').length;
-    filterStatus.textContent = favoritesOnly
-      ? `Showing ${favoriteCount} favorite projects.`
-      : `Showing all ${cards.length} projects.`;
-  }
+  filterProjects();
 });
 
 const drawChart = () => {
@@ -59,6 +105,7 @@ const drawChart = () => {
   const ratio = window.devicePixelRatio || 1;
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
+  if (!width || !height) return;
   canvas.width = width * ratio;
   canvas.height = height * ratio;
 
